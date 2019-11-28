@@ -2,7 +2,7 @@
 
 * [项目介绍](https://github.com/agiledon/eas-ddd/wiki/Introduction)
 * [需求列表](https://github.com/agiledon/eas-ddd/wiki/Requirement)
-* [用例与限界上下文](https://github.com/agiledon/eas-ddd/wiki/bouded-contexts)
+* [用例](https://github.com/agiledon/eas-ddd/wiki/use-cases)
 
 ## Bounded Context
 

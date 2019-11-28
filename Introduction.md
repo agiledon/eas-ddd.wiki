@@ -27,6 +27,6 @@ EAS系统为企业搭建了一个数据共享与业务协同平台，实现了�
 ![协作示意图](https://github.com/agiledon/eas-ddd/wiki/images/business-flow01.png)
 
 这个协作示意图非常清晰地体现了需求与供应之间的关系，展现了这个核心流程的关键环节。注意，这个协作示意图并非项目开始之前的当前状态（As-Is），而是期望解决供需平衡问题的将来状态（To-Be）。这种协作关系正好体现了打破部门之间信息壁垒的愿望。由此，我们就可以绘制出整个系统的核心流程：
-![协作示意图](https://github.com/agiledon/eas-ddd/wiki/images/business-flow02.png)
+![核心流程](https://github.com/agiledon/eas-ddd/wiki/images/business-flow02.png)
 
 作为核心流程的子流程，项目管理流程与招聘流程是更低一级的业务流程。在先启阶段，如果为了获得更加准确的主故事列表，仍然有必要进一步细化这些子流程。
