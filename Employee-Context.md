@@ -67,7 +67,7 @@
 
 ### 领域设计模型
 
-按照聚合设计的庖丁解牛过程(该设计过程请参考我在[GitChat的课程]())来对领域分析模型进行细化：
+按照聚合设计的庖丁解牛过程(该设计过程请参考我在[GitChat的课程](https://gitbook.cn/gitchat/column/5cdab7fb34b6ed1398fd8de7))来对领域分析模型进行细化：
 ![员工领域设计模型](https://github.com/agiledon/eas-ddd/wiki/images/employee-context/employee-model-02.png)
 
 注意，工作日志（WorkLog）的设计，引入了继承。由于项目日志的内容是与项目上下文分配的任务有关，它的日志内容与日报的日志内容存在差异，因此分别为二者引入了不同的日志项：ReportItem与LogItem。
