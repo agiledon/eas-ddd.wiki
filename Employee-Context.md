@@ -6,6 +6,10 @@
 * 员工信息管理
 * 工作日志
 
+该上下文的主要用例如下图所示：
+![员工用例模型](https://github.com/agiledon/eas-ddd/wiki/images/employee-context/use-cases.png)
+
+
 ### 员工信息管理
 
 员工信息管理由人事专员负责办理员工入职和离职手续，维护员工信息和管理员工合同。
