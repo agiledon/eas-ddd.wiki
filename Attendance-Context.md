@@ -38,6 +38,26 @@
 
 ### 领域分析模型
 
+考勤上下文的领域逻辑并不复杂，通过名词动词法即可从业务需求的描述中发现主要的领域概念。在确定领域分析模型时，需要确定统一语言，例如在需求分析中，已经阐述了打卡记录与出勤记录之间的差异，前者为TimeCard，后者为Attendance。
 
-通过分析考勤的业务场景，绘制考勤用例的时序图。下图为导入考勤机记录的时序图：
-![导入考勤机记录](https://github.com/agiledon/eas-ddd/wiki/images/attendance-sequence-01.png)
+员工请假时，从业务需求描述看来是一个请假申请，但事实上就是一个Leave领域概念，审批请假申请就是修改它的状态（ApprovedStatus），同时，还需要指定请假的类型（LeaveType）。
+
+由于法定节假日可能出现因为周末与节日的重叠而导致的调休情况，为了简化领域模型，可以将全年的每一天分为假日（Holiday）和工作日（Workday）。在设置节假日时，只需设置具体的假日即可，故而只需定义Holiday领域类，它指定了节假日（包括周末）的期限。同理，工作时间（Worktime）也可以由管理人员进行配置。由此，可以得出领域分析模型： 
+![考勤上下文的领域分析模型](https://github.com/agiledon/eas-ddd/wiki/images/attendance-context/domain-model-01.png)
+
+### 领域设计模型
+
+由于领域分析模型中领域对象之间的关系一目了然，只要确定了实体和值对象，确定聚合的边界就能水到渠成。较为特殊的是Holiday与Worktime，它们本质上应属于值对象，因为它们可通过值判等。例如，Holiday对象通过year、date与holidayType的值即可确定Holiday的唯一性。然而，按照领域驱动设计的设计纪律，资源库只能管理聚合的生命周期，而聚合的根又只能是一个实体，因此需要将它们从值对象升级为实体。至于TimeCard等聚合根实体与Employee之间的关系只能通过EmployeeId进行关联，由此可以得到如下领域设计模型：
+![考勤上下文的领域设计模型](https://github.com/agiledon/eas-ddd/wiki/images/attendance-context/domain-model-02.png)
+
+类图表达的领域设计模型仍有不足之处，因为它仅体现了类与类之间的静态关系。通过场景驱动设计，对表达了业务价值的领域场景进行任务分解，再针对角色构造型分配职责，可以获得该场景对应的时序图。时序图可以更好地体现类之间的动态协作关系，并由此获得领域服务。
+
+**导入打卡记录领域场景**
+
+时序图如下所示：
+![导入打卡记录](https://github.com/agiledon/eas-ddd/wiki/images/attendance-context/sequence-01.png)
+
+**生成出勤记录领域场景**
+
+时序图如下所示：
+![生成出勤记录](https://github.com/agiledon/eas-ddd/wiki/images/attendance-context/sequence-02.png)
