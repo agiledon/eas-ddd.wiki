@@ -34,14 +34,14 @@
 * 变更记录（ChangeHistory）
 
 领域分析模型如下：
-(https://github.com/agiledon/eas-ddd/wiki/images/project-context/project-model-01.png)
+![领域分析模型](https://github.com/agiledon/eas-ddd/wiki/images/project-context/project-model-01.png)
 
 领域分析模型除了包含主要的领域概念之外，还将一些主要的属性定义为领域类，同时确定了它们之间的关系。由于一个问题只能指定一个报告人和一个经手人，因此Issue与TeamMember之间的关系是一对二的关系。
 
 ### 领域设计模型
 
 领域设计模型如下图所示：
-(https://github.com/agiledon/eas-ddd/wiki/images/project-context/project-model-02.png)
+![领域设计模型](https://github.com/agiledon/eas-ddd/wiki/images/project-context/project-model-02.png)
 
 聚合根实体分别为：`Project`、`Iteration`、`Issue`、`TeamMember`、`Comment`、`Attachment`与`ChangeHistory`。图中仍然用面向对象的合成或聚合表现聚合根之间的关系，但在设计时，上游聚合根应通过ID与下游聚合根建立关联关系。比较特殊的是`Issue`聚合根，它需要提供`IssueId`与`SubTaskId`和下游聚合`Comment`建立关联。
 
@@ -63,6 +63,6 @@
 
 根据角色构造型进行职责分配获得时序图如下所示：
 
-(https://github.com/agiledon/eas-ddd/wiki/images/project-context/sequence-01.png)
+![分配问题的时序图](https://github.com/agiledon/eas-ddd/wiki/images/project-context/sequence-01.png)
 
 这一领域场景看似简单，但它实际上牵涉到项目上下文多个领域对象，以及与OA集成上下文、员工上下文之间的协作。其中，`EmployeeClient`与`NotificationClient`是面向这两个上游上下文定义的南向网关。
